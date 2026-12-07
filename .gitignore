@@ -1,0 +1,11 @@
+node_modules/
+build/
+out/
+firma/
+capturas/
+android/assets/
+web-src/plantilla/*.apk
+web-src/plantilla/*.exe
+tools/plantilla/
+*.log
+.DS_Store
