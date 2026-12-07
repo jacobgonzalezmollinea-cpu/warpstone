@@ -1,4 +1,4 @@
-package com.buffy.bloques;
+package slat.warpstone.com;
 
 import android.Manifest;
 import android.app.Activity;

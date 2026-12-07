@@ -1,4 +1,4 @@
-package com.buffy.bloques;
+package slat.warpstone.com;
 
 import android.app.Activity;
 import android.content.ContentValues;
