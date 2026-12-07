@@ -1,0 +1,2 @@
+android/java/slat/warpstone/com/MainActivity.java
+android/java/slat/warpstone/com/CoopBluetooth.java
