@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>WarpStone</title>
 <link rel="stylesheet" href="estilos.css">
+<link rel="icon" href="golem-cara.png">
 </head>
 <body>
 <svg id="sprite-iconos" aria-hidden="true" focusable="false">
@@ -12,6 +13,13 @@
     <rect x="3" y="4.5" width="18" height="4.6" rx="2.3" fill="currentColor" stroke="none"/>
     <rect x="3" y="10.2" width="14" height="4.6" rx="2.3" fill="currentColor" stroke="none"/>
     <rect x="3" y="15.9" width="10" height="4.6" rx="2.3" fill="currentColor" stroke="none"/>
+  </symbol>
+  <symbol id="i-gameboy" viewBox="0 0 24 24">
+    <rect x="4" y="2" width="16" height="20" rx="2.5"/>
+    <rect x="8" y="5" width="8" height="6" rx="1"/>
+    <path d="M7 15h3M8.5 13.5v3"/>
+    <circle cx="16.2" cy="14.4" r="1.1" fill="currentColor" stroke="none"/>
+    <circle cx="18" cy="16.4" r="1.1" fill="currentColor" stroke="none"/>
   </symbol>
   <symbol id="i-pantalla" viewBox="0 0 24 24">
     <path d="M4 9.5V4h5.5"/><path d="M20 9.5V4h-5.5"/>
@@ -116,6 +124,10 @@
   <symbol id="i-vertical" viewBox="0 0 24 24">
     <rect x="8" y="3" width="8" height="18" rx="2"/><path d="M11 18.5h2"/>
   </symbol>
+  <symbol id="i-novedades" viewBox="0 0 24 24">
+    <path d="M11 3.5l1.7 4.4 4.6 1.7-4.6 1.7L11 15.7 9.3 11.3 4.7 9.6l4.6-1.7z"/>
+    <path d="M18 14.5l.8 2.1 2.2.8-2.2.8-.8 2.1-.8-2.1-2.2-.8 2.2-.8z"/>
+  </symbol>
   <symbol id="i-cerrar" viewBox="0 0 24 24">
     <path d="M6 6l12 12"/><path d="M18 6L6 18"/>
   </symbol>
@@ -139,11 +151,6 @@
   <symbol id="i-joystick" viewBox="0 0 24 24">
     <circle cx="12" cy="8" r="3.4"/><path d="M12 11.4V16"/><path d="M7 20h10"/><path d="M12 16c-2.8 0-5 1.8-5 4h10c0-2.2-2.2-4-5-4z"/>
   </symbol>
-  <symbol id="i-sombrero" viewBox="0 0 24 24">
-    <path d="M4 14c0-1 1.5-2 8-2s8 1 8 2-1.5 2-8 2-8-1-8-2z" fill="#f4d03f" stroke="#b8860b" stroke-width="1"/>
-    <path d="M7 14c0-3 2-6 5-6s5 3 5 6" fill="#f4d03f" stroke="#b8860b" stroke-width="1"/>
-    <rect x="7" y="13.5" width="10" height="1.2" fill="#c0392b"/>
-  </symbol>
   <symbol id="i-bluetooth" viewBox="0 0 24 24">
     <path d="M12 3v18l5.2-4.4L8 9.4"/>
     <path d="M8 16.6l9.2-7.2"/>
@@ -166,8 +173,18 @@
 
 <div id="app">
   <header id="barra">
-    <span id="logo"><svg class="icono"><use href="#i-logo"/></svg><b>WarpStone</b></span>
+    <span id="logo" title="WarpStone">
+    <span class="golem-logo-dormido" id="golem-logo-dormido" aria-hidden="true">
+      <img class="icono icono-golem dormido" src="golem-dormido-cara.png" alt="">
+      <span class="zzz-logo">Z</span>
+    </span>
+    <b>WarpStone</b>
+  </span>
     <input id="nombre-proyecto" class="campo-nombre" value="Mi proyecto" title="Nombre del proyecto">
+    <button id="btn-deshacer" class="accion solo-icono" title="Deshacer" aria-label="Deshacer">↶</button>
+    <button id="btn-rehacer" class="accion solo-icono" title="Rehacer" aria-label="Rehacer">↷</button>
+    <button id="btn-centrar" class="accion solo-icono" title="Centrar workspace" aria-label="Centrar workspace">⊙</button>
+    <button id="btn-comentario" class="accion solo-icono" title="Comentario en workspace" aria-label="Comentario"><svg class="icono"><use href="#i-etiqueta"/></svg></button>
     <button id="btn-inicio" class="accion solo-icono" title="Mis proyectos" aria-label="Mis proyectos"><svg class="icono"><use href="#i-inicio"/></svg></button>
     <button id="btn-pantalla-completa" class="accion solo-icono" title="Pantalla completa / Presentar" aria-label="Pantalla completa"><svg class="icono"><use href="#i-pantalla"/></svg></button>
     <button id="btn-guardar" class="accion solo-icono" title="Guardar proyecto" aria-label="Guardar"><svg class="icono"><use href="#i-guardar"/></svg></button>
@@ -183,6 +200,7 @@
     <button data-mas="codigo"><svg class="icono"><use href="#i-codigo"/></svg><span>Ver código JavaScript</span></button>
     <button data-mas="vertical"><svg class="icono"><use href="#i-vertical"/></svg><span>Modo vertical</span></button>
     <button data-mas="animacion"><svg class="icono"><use href="#i-animacion"/></svg><span>Animación cuadro a cuadro</span></button>
+    <button data-mas="ritmo"><svg class="icono"><use href="#i-animacion"/></svg><span>Ritmo y música</span></button>
     <button data-mas="juego"><svg class="icono"><use href="#i-joystick"/></svg><span>Cámara, controles y juego</span></button>
     <button data-mas="coop"><svg class="icono"><use href="#i-bluetooth"/></svg><span>Cooperativo por Bluetooth</span></button>
     <button data-mas="duelo"><svg class="icono"><use href="#i-trofeo"/></svg><span>Duelos de código</span></button>
@@ -190,6 +208,10 @@
     <button data-mas="aprender"><svg class="icono"><use href="#i-escuela"/></svg><span>Modo aprendizaje</span></button>
     <button data-mas="discord"><svg class="icono"><use href="#i-codigo"/></svg><span>Bots de Discord</span></button>
     <button data-mas="sonido"><svg class="icono"><use href="#i-ajustes"/></svg><span>Sonido ambiental</span></button>
+    <button data-mas="historial"><svg class="icono"><use href="#i-guardar"/></svg><span>Historial de versiones</span></button>
+    <button data-mas="fisica"><svg class="icono"><use href="#i-ajustes"/></svg><span>Presets de física</span></button>
+    <button data-mas="exportar-sonidos"><svg class="icono"><use href="#i-exportar"/></svg><span>Exportar sonidos</span></button>
+    <button data-mas="capas-disfraz"><svg class="icono"><use href="#i-imagen"/></svg><span>Editor de disfraces con capas</span></button>
     <button data-mas="pixeles"><svg class="icono"><use href="#i-lapiz"/></svg><span>Editor de píxeles</span></button>
     <button data-mas="nombres"><svg class="icono"><use href="#i-mas"/></svg><span>Generador de nombres</span></button>
     <button data-mas="spritesheet"><svg class="icono"><use href="#i-imagen"/></svg><span>Importar spritesheet</span></button>
@@ -197,7 +219,7 @@
     <button data-mas="tilemap"><svg class="icono"><use href="#i-lapiz"/></svg><span>Editor de tilemap</span></button>
     <button data-mas="estados"><svg class="icono"><use href="#i-ajustes"/></svg><span>Máquina de estados</span></button>
     <button data-mas="lan"><svg class="icono"><use href="#i-bluetooth"/></svg><span>Multijugador LAN</span></button>
-    <button data-mas="skeletal"><svg class="icono"><use href="#i-lapiz"/></svg><span>Animación skeletal</span></button>
+    <button data-mas="online"><svg class="icono"><use href="#i-codigo"/></svg><span>Funciones online</span></button>
     <button data-mas="oscuro"><svg class="icono"><use href="#i-oscuro"/></svg><span>Modo oscuro</span></button>
     <button data-mas="zurdo"><svg class="icono"><use href="#i-zurdo"/></svg><span>Modo zurdo</span></button>
   </div>
@@ -205,6 +227,7 @@
     <button data-exportar="apk"><svg class="icono"><use href="#i-android"/></svg><span>App Android <small>.apk</small></span></button>
     <button data-exportar="exe"><svg class="icono"><use href="#i-windows"/></svg><span>Programa Windows <small>.exe</small></span></button>
     <button data-exportar="html"><svg class="icono"><use href="#i-web"/></svg><span>Página web <small>.html</small></span></button>
+    <button data-exportar="gb"><svg class="icono"><use href="#i-gameboy"/></svg><span>Consola portátil <small>Game Boy .html</small></span></button>
     <button data-exportar="sb3"><svg class="icono"><use href="#i-scratch"/></svg><span>Scratch <small>.sb3</small></span></button>
   </div>
   <div id="cuerpo">
@@ -213,6 +236,7 @@
       <div id="barra-escenario">
         <button id="btn-ejecutar" class="bandera" title="Ejecutar" aria-label="Ejecutar"><svg class="icono"><use href="#i-bandera"/></svg></button>
         <button id="btn-detener" class="parar" title="Detener" aria-label="Detener"><svg class="icono"><use href="#i-parar"/></svg></button>
+        <button id="btn-reiniciar" class="parar" title="Reiniciar escenario" aria-label="Reiniciar escenario">↻</button>
         <span id="titulo-escenario">Escenario</span>
       </div>
       <div id="caja-escenario"><canvas id="lienzo"></canvas><canvas id="lienzo-lapiz" class="lienzo-lapiz"></canvas>
@@ -228,7 +252,10 @@
         <button id="btn-nuevo-sprite" class="mini" title="Nuevo personaje" aria-label="Nuevo personaje"><svg class="icono"><use href="#i-mas"/></svg></button>
       </div>
       <div id="panel-disfraces">
-        <span class="etiqueta">Disfraces</span>
+        <div class="panel-cabecera-mini">
+          <span class="etiqueta">Disfraces</span>
+          <button id="btn-cebolla" class="mini-cebolla" title="Papel de cebolla: ver el disfraz anterior" aria-pressed="false">Papel de cebolla</button>
+        </div>
         <div id="lista-disfraces"></div>
         <button id="btn-nuevo-disfraz" class="mini" title="Nuevo disfraz" aria-label="Nuevo disfraz"><svg class="icono"><use href="#i-mas"/></svg></button>
       </div>
@@ -248,11 +275,19 @@
       <div id="paleta-colores" aria-label="Colores del personaje"></div>
     </aside>
   </div>
+  <!-- Barra inferior móvil: siempre visible en portrait -->
+  <nav id="barra-inferior">
+    <button id="btn-ejecutar-movil" class="bandera" title="Ejecutar" aria-label="Ejecutar"><svg class="icono"><use href="#i-bandera"/></svg></button>
+    <button id="btn-detener-movil" class="parar" title="Detener" aria-label="Detener"><svg class="icono"><use href="#i-parar"/></svg></button>
+    <button id="btn-mas-movil" class="accion solo-icono" title="Más opciones" aria-label="Más opciones"><svg class="icono"><use href="#i-mas"/></svg></button>
+    <button id="btn-ajustes-movil" class="accion solo-icono" title="Ajustes" aria-label="Ajustes"><svg class="icono"><use href="#i-ajustes"/></svg></button>
+  </nav>
+
   <div id="aviso" role="status" aria-live="polite"></div>
-<div id="mascota-golem" aria-hidden="true" title="Golem"><svg viewBox="0 0 64 64" width="64" height="64"><rect x="16" y="20" width="32" height="30" rx="6" fill="#7a8a9a" stroke="#4a5a6a" stroke-width="2"/><rect x="22" y="10" width="20" height="16" rx="5" fill="#8a9aaa" stroke="#4a5a6a" stroke-width="2"/><circle class="ojo" cx="27" cy="18" r="2.2" fill="#1a1a2a"/><circle class="ojo" cx="37" cy="18" r="2.2" fill="#1a1a2a"/><rect x="26" y="44" width="5" height="12" rx="2" fill="#6a7a8a"/><rect x="33" y="44" width="5" height="12" rx="2" fill="#6a7a8a"/><rect x="10" y="24" width="6" height="18" rx="2" fill="#6a7a8a"/><rect x="48" y="24" width="6" height="18" rx="2" fill="#6a7a8a"/></svg></div>
+<div id="mascota-golem" aria-hidden="true" title="Golem de piedra"><img src="golem.png" alt=""></div>
 <div id="splash">
   <div class="splash-caja">
-    <svg class="splash-logo" viewBox="0 0 24 24" width="48" height="48"><use href="#i-logo"/></svg>
+    <img class="splash-logo golem-splash" src="golem.png" width="64" height="64" alt="">
     <h1>WarpStone</h1>
     <p id="splash-chiste" class="splash-chiste"></p>
     <small>Toca para empezar</small>
@@ -265,9 +300,10 @@
   <filter id="filtro-deuteranopia"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0  0.7 0.3 0 0 0  0 0.3 0.7 0 0  0 0 0 1 0"/></filter>
   <filter id="filtro-tritanopia"><feColorMatrix type="matrix" values="0.95 0.05 0 0 0  0 0.433 0.567 0 0  0 0.475 0.525 0 0  0 0 0 1 0"/></filter>
 </svg>
+<span id="saludo-golem" class="saludo-golem" hidden></span>
 <div id="pantalla-inicio">
   <header id="inicio-barra">
-    <span class="marca"><svg class="icono"><use href="#i-logo"/></svg><b>WarpStone</b></span>
+    <span class="marca" id="marca-inicio"><img class="icono icono-golem" src="golem-cara.png" alt=""><b>WarpStone</b></span>
     <span class="subtitulo">Mis proyectos</span>
   </header>
   <main id="inicio-cuerpo">
@@ -280,6 +316,22 @@
       <button id="btn-tutoriales" class="boton-terciario"><svg class="icono"><use href="#i-escuela"/></svg>Tutoriales</button>
       <button id="btn-logros" class="boton-terciario"><svg class="icono"><use href="#i-trofeo"/></svg>Logros</button>
     </div>
+    <section id="inicio-novedades" aria-labelledby="inicio-novedades-titulo">
+      <h2 id="inicio-novedades-titulo"><svg class="icono"><use href="#i-novedades"/></svg>Últimas novedades<span class="version">v1.6</span></h2>
+      <ul>
+        <li><b>Editor en horizontal estilo Scratch:</b> paleta a la izquierda y escenario con tus personajes a la derecha.</li>
+        <li><b>Sensaciones de juego y cartas de maldición</b> para que cada partida se sienta distinta.</li>
+        <li><b>Tu fantasma:</b> repite tu mejor partida y compite contra ella.</li>
+        <li><b>Detector de ritmo:</b> analiza una canción y usa su tempo en tus juegos.</li>
+        <li><b>Apps Android:</b> exporta e importa tus proyectos como <small>.apk</small>.</li>
+        <li><b>Papel de cebolla</b> en Disfraces para animar cuadro a cuadro.</li>
+      </ul>
+    </section>
+    <section id="inicio-mas" aria-labelledby="inicio-mas-titulo">
+      <h2 id="inicio-mas-titulo"><svg class="icono"><use href="#i-escuela"/></svg>Aprender y más</h2>
+      <div id="inicio-mas-lista"></div>
+      <div id="inicio-mas-widget" hidden></div>
+    </section>
     <div id="filtros-proyectos" aria-label="Carpetas y etiquetas"></div>
     <div id="lista-proyectos"></div>
     <div id="inicio-vacio" hidden>
@@ -325,64 +377,91 @@
 </div>
 
 <div id="dialogo-ajustes" hidden>
-  <div class="caja-dialogo">
-    <button id="sombrero-paja" class="sombrero-paja" title="?" aria-label="sombrero de paja"><svg class="icono"><use href="#i-sombrero"/></svg></button>
-    <h3>Ajustes</h3>
-    <label>Idioma
-      <select id="ajuste-idioma">
-        <option value="es">Español</option>
-        <option value="en">English</option>
-      </select>
-    </label>
-    <label>Color principal
-      <input type="color" id="ajuste-color" value="#855cd6">
-    </label>
-    <label><input type="checkbox" id="ajuste-optimizador"> Optimizador</label>
-    <label>Estilo visual
-      <select id="ajuste-estilo">
-        <option value="piedra">Piedra (predeterminado)</option>
-        <option value="actual">Actual</option>
-        <option value="neon">Neón</option>
-        <option value="acuatico">Acuático</option>
-        <option value="bosque">Bosque</option>
-        <option value="arcade">Arcade retro</option>
-        <option value="pastel">Pastel</option>
-        <option value="cyberpunk">Cyberpunk</option>
-      </select>
-    </label>
-    <label>Paleta de colores
-      <select id="ajuste-paleta">
-        <option value="clasica">Clásica</option>
-        <option value="pastel">Pastel</option>
-        <option value="neon">Neón</option>
-        <option value="bosque">Bosque</option>
-        <option value="oceano">Océano</option>
-        <option value="atardecer">Atardecer</option>
-      </select>
-    </label>
-    <label class="ajuste-rango">Tamaño de bloques
-      <input type="range" id="ajuste-bloques" min="50" max="180" step="5" value="90">
-      <output id="ajuste-bloques-valor">90%</output>
-    </label>
-    <label><input type="checkbox" id="ajuste-oscuro"> Modo oscuro</label>
-    <label><input type="checkbox" id="ajuste-oscuro-auto"> Modo oscuro automático (por hora)</label>
-    <label><input type="checkbox" id="ajuste-alto-contraste"> Alto contraste</label>
-    <label><input type="checkbox" id="ajuste-reducir-movimiento"> Reducir movimiento</label>
-    <label><input type="checkbox" id="ajuste-zurdo"> Modo zurdo (controles a la izquierda)</label>
-    <label>Accesibilidad del color
-      <select id="ajuste-dalt">
-        <option value="ninguno">Normal</option>
-        <option value="protanopia">Daltonismo: protanopia</option>
-        <option value="deuteranopia">Daltonismo: deuteranopia</option>
-        <option value="tritanopia">Daltonismo: tritanopia</option>
-      </select>
-    </label>
-    <label><input type="checkbox" id="ajuste-lector"> Lector de pantalla (anuncia los avisos)</label>
-    <div id="estadisticas-uso" style="margin:8px 0;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:12px;">
-      <b>Estadísticas</b><br>
-      Ejecuciones: <span id="stat-ejecuciones">0</span><br>
-      Proyectos guardados: <span id="stat-proyectos">0</span><br>
-      Tiempo programando: <span id="stat-tiempo">0</span> min
+  <div class="caja-dialogo caja-ajustes">
+    <button id="sombrero-paja" class="sombrero-paja" title="?" aria-label="objeto olvidado"><img src="sombrero.png" alt=""></button>
+    <header class="ajustes-cabecera">
+      <h3>Ajustes</h3>
+      <button id="btn-ajustes-cerrar" class="ajustes-cerrar" title="Cerrar" aria-label="Cerrar ajustes"><svg class="icono"><use href="#i-cerrar"/></svg></button>
+    </header>
+    <div class="ajustes-cuerpo">
+      <section class="ajustes-seccion">
+        <h4>Apariencia</h4>
+        <label>Idioma
+          <select id="ajuste-idioma">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </label>
+        <label>Estilo visual
+          <select id="ajuste-estilo">
+            <option value="piedra">Piedra (predeterminado)</option>
+            <option value="actual">Actual</option>
+            <option value="neon">Neón</option>
+            <option value="acuatico">Acuático</option>
+            <option value="bosque">Bosque</option>
+            <option value="arcade">Arcade retro</option>
+            <option value="pastel">Pastel</option>
+            <option value="cyberpunk">Cyberpunk</option>
+          </select>
+        </label>
+        <label>Paleta de colores
+          <select id="ajuste-paleta">
+            <option value="clasica">Clásica</option>
+            <option value="pastel">Pastel</option>
+            <option value="neon">Neón</option>
+            <option value="bosque">Bosque</option>
+            <option value="oceano">Océano</option>
+            <option value="atardecer">Atardecer</option>
+          </select>
+        </label>
+        <label>Color principal
+          <input type="color" id="ajuste-color" value="#855cd6">
+        </label>
+        <label class="ajuste-rango">Tamaño de bloques
+          <input type="range" id="ajuste-bloques" min="50" max="180" step="5" value="90">
+          <output id="ajuste-bloques-valor">90%</output>
+        </label>
+        <label class="ajuste-rango">Tamaño de la interfaz
+          <input type="range" id="ajuste-ui" min="70" max="130" step="5" value="100">
+          <output id="ajuste-ui-valor">100%</output>
+        </label>
+      </section>
+      <section class="ajustes-seccion">
+        <h4>Tema</h4>
+        <label><input type="checkbox" id="ajuste-oscuro"> Modo oscuro</label>
+        <label><input type="checkbox" id="ajuste-oscuro-auto"> Modo oscuro automático (por hora)</label>
+      </section>
+      <section class="ajustes-seccion">
+        <h4>Accesibilidad</h4>
+        <label><input type="checkbox" id="ajuste-alto-contraste"> Alto contraste</label>
+        <label><input type="checkbox" id="ajuste-reducir-movimiento"> Reducir movimiento</label>
+        <label><input type="checkbox" id="ajuste-zurdo"> Modo zurdo (controles a la izquierda)</label>
+        <label>Accesibilidad del color
+          <select id="ajuste-dalt">
+            <option value="ninguno">Normal</option>
+            <option value="protanopia">Daltonismo: protanopia</option>
+            <option value="deuteranopia">Daltonismo: deuteranopia</option>
+            <option value="tritanopia">Daltonismo: tritanopia</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="ajuste-lector"> Lector de pantalla (anuncia los avisos)</label>
+      </section>
+      <section class="ajustes-seccion">
+        <h4>Editor</h4>
+        <label><input type="checkbox" id="ajuste-optimizador"> Optimizador de bloques</label>
+        <p class="ajustes-nota">El optimizador reduce el código generado al exportar.</p>
+      </section>
+      <section class="ajustes-seccion">
+        <h4>Progreso</h4>
+        <div id="estadisticas-uso">
+          Ejecuciones: <span id="stat-ejecuciones">0</span><br>
+          Proyectos guardados: <span id="stat-proyectos">0</span><br>
+          Tiempo programando: <span id="stat-tiempo">0</span> min
+        </div>
+        <div class="coop-acciones" style="margin-top:8px;">
+          <button id="btn-restablecer-progreso" type="button">Restablecer logros y tutoriales</button>
+        </div>
+      </section>
     </div>
     <div class="botones-dialogo">
       <button id="btn-ajustes-cancelar">Cancelar</button>
@@ -404,7 +483,7 @@
 <input type="file" id="archivo-imagen" accept="image/*" hidden>
 <input type="file" id="archivo-disfraz" accept="image/*" hidden>
 <input type="file" id="archivo-fondo" accept="image/*" hidden>
-<input type="file" id="archivo-proyecto" accept=".json,application/json" hidden>
+<input type="file" id="archivo-proyecto" accept=".wp1,.json,.apk,application/json,application/vnd.android.package-archive" hidden>
 <input type="file" id="archivo-icono" accept="image/*" hidden>
 <script src="runtime.js"></script>
 <script src="bundle.js"></script>
